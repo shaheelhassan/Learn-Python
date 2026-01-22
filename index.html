@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Mastery | Learning Dashboard</title>
+    <link rel="stylesheet" href="Framework/index.css">
+    <!-- Prism.js for code highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <!-- Pyodide for Python Execution -->
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div id="sidebarBreadcrumb" class="sidebar-breadcrumb" style="display: none;">
+                <!-- Path will be injected here -->
+            </div>
+            <div class="playground-link">
+                <a href="#" id="openPlayground" class="nav-link special">
+                    <i data-lucide="terminal" size="18"></i>
+                    <span>Python Playground</span>
+                </a>
+            </div>
+            <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="topicSearch" placeholder="Search topics...">
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <!-- Categories and links will be injected here -->
+                <div class="empty-state">
+                    <p>Loading topics...</p>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="breadcrumb-container">
+                    <button class="action-btn" id="toggleSidebar" title="Toggle Sidebar">
+                        <i data-lucide="menu" size="18"></i>
+                    </button>
+                </div>
+                <div class="code-actions">
+                    <span class="attribution slide-up">Made with ❤️ by Shaheel Hassan</span>
+                    <button class="action-btn" title="Toggle Theme" id="themeToggle">
+                        <i data-lucide="moon" size="18"></i>
+                    </button>
+                    <a href="https://github.com/shaheelhassan" target="_blank" class="action-btn" title="Github">
+                        <i data-lucide="github" size="18"></i>
+                    </a>
+                </div>
+            </header>
+
+            <section class="content-area" id="contentArea">
+                <div class="empty-state" id="initialView">
+                    <div class="empty-state-icon">
+                        <svg width="120px" height="120px" viewBox="0 0 32 32" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M13.0164 2C10.8193 2 9.03825 3.72453 9.03825 5.85185V8.51852H15.9235V9.25926H5.97814C3.78107 9.25926 2 10.9838 2 13.1111L2 18.8889C2 21.0162 3.78107 22.7407 5.97814 22.7407H8.27322V19.4815C8.27322 17.3542 10.0543 15.6296 12.2514 15.6296H19.5956C21.4547 15.6296 22.9617 14.1704 22.9617 12.3704V5.85185C22.9617 3.72453 21.1807 2 18.9836 2H13.0164ZM12.0984 6.74074C12.8589 6.74074 13.4754 6.14378 13.4754 5.40741C13.4754 4.67103 12.8589 4.07407 12.0984 4.07407C11.3378 4.07407 10.7213 4.67103 10.7213 5.40741C10.7213 6.14378 11.3378 6.74074 12.0984 6.74074Z"
+                                fill="url(#paint0_linear_87_8204)" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M18.9834 30C21.1805 30 22.9616 28.2755 22.9616 26.1482V23.4815L16.0763 23.4815L16.0763 22.7408L26.0217 22.7408C28.2188 22.7408 29.9998 21.0162 29.9998 18.8889V13.1111C29.9998 10.9838 28.2188 9.25928 26.0217 9.25928L23.7266 9.25928V12.5185C23.7266 14.6459 21.9455 16.3704 19.7485 16.3704L12.4042 16.3704C10.5451 16.3704 9.03809 17.8296 9.03809 19.6296L9.03809 26.1482C9.03809 28.2755 10.8192 30 13.0162 30H18.9834ZM19.9015 25.2593C19.1409 25.2593 18.5244 25.8562 18.5244 26.5926C18.5244 27.329 19.1409 27.9259 19.9015 27.9259C20.662 27.9259 21.2785 27.329 21.2785 26.5926C21.2785 25.8562 20.662 25.2593 19.9015 25.2593Z"
+                                fill="url(#paint1_linear_87_8204)" />
+                            <defs>
+                                <linearGradient id="paint0_linear_87_8204" x1="12.4809" y1="2" x2="12.4809" y2="22.7407"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#327EBD" />
+                                    <stop offset="1" stop-color="#1565A7" />
+                                </linearGradient>
+                                <linearGradient id="paint1_linear_87_8204" x1="19.519" y1="9.25928" x2="19.519" y2="30"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFDA4B" />
+                                    <stop offset="1" stop-color="#F9C600" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h2 class="content-title">Welcome to Python Mastery</h2>
+                    <p class="content-description">Select a topic from the sidebar to start learning. We've compiled
+                        100+ detailed examples covering everything from basics to Machine Learning and DSA.</p>
+                </div>
+
+                <div id="topicDetail" style="display: none;">
+                    <div class="content-header slide-up">
+                        <h1 class="content-title" id="topicTitle">Python Intro</h1>
+                        <p class="content-description" id="topicDesc">Learn the fundamentals of Python programming.</p>
+                    </div>
+
+                    <div class="code-container slide-up">
+                        <div class="code-header">
+                            <div class="code-tabs">
+                                <div class="code-tab active">example.py</div>
+                            </div>
+                            <div class="code-actions">
+                                <button class="action-btn run-btn" id="runCode" title="Run Code">
+                                    <i data-lucide="play" size="18"></i>
+                                    <span>Run Code</span>
+                                </button>
+                                <button class="action-btn" id="copyCode" title="Copy Code">
+                                    <i data-lucide="copy" size="18"></i>
+                                </button>
+                                <button class="action-btn" id="downloadCode" title="Download">
+                                    <i data-lucide="download" size="18"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <pre><code class="language-python" id="codeDisplay"></code></pre>
+                    </div>
+                </div>
+
+                <!-- Playground View -->
+                <div id="playgroundView" style="display: none;">
+                    <div class="content-header slide-up">
+                        <h1 class="content-title">Interactive Playground</h1>
+                        <p class="content-description">Write and execute your own Python code side-by-side.</p>
+                    </div>
+
+                    <div class="playground-split slide-up">
+                        <div class="code-container editor-container">
+                            <div class="code-header">
+                                <div class="code-tabs">
+                                    <div class="code-tab active">
+                                        <i data-lucide="file-code" size="14"></i>
+                                        <span>editor.py</span>
+                                    </div>
+                                </div>
+                                <div class="code-actions">
+                                    <button class="action-btn run-btn" id="runPlayground" title="Execute Code">
+                                        <i data-lucide="play" size="16"></i>
+                                        <span>Run</span>
+                                    </button>
+                                    <button class="action-btn" id="clearPlayground" title="Clear Editor">
+                                        <i data-lucide="eraser" size="16"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="editor-wrapper">
+                                <textarea id="customEditor" spellcheck="false"
+                                    placeholder="# Write your Python code here..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="side-console">
+                            <div class="console-header">
+                                <div class="console-title">
+                                    <i data-lucide="terminal" size="14"></i>
+                                    <span>Output & Errors</span>
+                                </div>
+                                <button class="action-btn small" id="clearSideConsole">
+                                    <i data-lucide="trash-2" size="14"></i>
+                                </button>
+                            </div>
+                            <div class="console-body" id="sideTerminalOutput">
+                                <div class="console-placeholder">Code results will appear here...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Terminal Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="terminal-modal slide-up">
+            <div class="terminal-header">
+                <div class="terminal-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span class="terminal-title">Python Interpreter</span>
+                <button class="modal-close" id="closeModal">
+                    <i data-lucide="x" size="18"></i>
+                </button>
+            </div>
+            <div class="terminal-body" id="terminalOutput">
+                <!-- Output will be injected here -->
+            </div>
+            <div class="terminal-footer">
+                <button class="action-btn" id="clearOutput">
+                    <i data-lucide="trash-2" size="14"></i>
+                    <span>Clear Terminal</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data and Logic -->
+    <script src="Framework/data.js"></script>
+    <script src="Framework/script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
